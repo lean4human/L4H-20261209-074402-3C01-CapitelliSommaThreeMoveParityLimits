@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "What are the exact even and odd subsequence limits of the win probabilities for every three-element set $S$ of positive odd subtractions with $\\gcd S=1$?",
+      "id": "coprime-all-odd-three-move-domain",
+      "lean_fragment": "∀ S : Finset ℕ, S.card = 3 → (∀ s ∈ S, Odd s) → S.gcd id = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At size $n$, the next player removes a uniformly chosen element of $A_n=\\{s\\in S:0<s\\le n\\}$ and loses if $A_n$ is empty.",
+      "id": "legal-moves",
+      "lean_fragment": "def CapitelliSommaExactParity.legalMoves (S : Finset ℕ) (n : ℕ) : Finset ℕ :=\n  S.filter fun s => 0 < s ∧ s ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_n^S=\\begin{cases}\n0,& A_n=\\varnothing,\\\\\n1-\\dfrac{1}{|A_n|}\\displaystyle\\sum_{s\\in A_n}a_{n-s}^S,& A_n\\ne\\varnothing.\n\\end{cases}",
+      "id": "win-probability-recurrence",
+      "lean_fragment": "if (CapitelliSommaExactParity.legalMoves S n).Nonempty then\n    1 - (∑ s ∈ (CapitelliSommaExactParity.legalMoves S n).attach, winProb S (n - s.1)) /\n      (CapitelliSommaExactParity.legalMoves S n).card\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "L(S)=\\frac{\\displaystyle\\sum_{s\\in S}\\sum_{r=0}^{s-1}(-1)^r(1-2a_r^S)}{\\displaystyle\\sum_{s\\in S}s}",
+      "id": "signed-prefix-mean",
+      "lean_fragment": "(∑ s ∈ S, ∑ r ∈ Finset.range s, (-1 : ℝ) ^ r * (1 - 2 * CapitelliSommaExactParity.winProb S r)) /\n    (∑ s ∈ S, (s : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lim_{n\\to\\infty}a_{2n}^S=\\frac{1-L(S)}2,\\qquad\n\\lim_{n\\to\\infty}a_{2n+1}^S=\\frac{1+L(S)}2.",
+      "id": "even-and-odd-exact-limits",
+      "lean_fragment": "Tendsto (fun n : ℕ => CapitelliSommaExactParity.winProb S (2 * n)) atTop\n      (𝓝 ((1 - CapitelliSommaExactParity.signedPrefixMean S) / 2)) ∧\n    Tendsto (fun n : ℕ => CapitelliSommaExactParity.winProb S (2 * n + 1)) atTop\n      (𝓝 ((1 + CapitelliSommaExactParity.signedPrefixMean S) / 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0c9a856ac4c21d6903171ab90ca3f384bb492f8c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states both real limits for every coprime set of three positive odd moves. Their values are determined by a signed average of finitely many probabilities computed using the same uniform legal-move rule as the paper.",
+      "credit": "Nicolás Capitelli and Francisco Somma posed the exact-limit question in arXiv:2405.19593v1, §4.1, p. 9 (30 May 2024). Their Theorem 3.2 settles the case with an even move in the coprime setting. TrureTuring's parityLimits_and_rational_prefix at 59b15e96458ae1447a920d26fff4f7e1a93dbf6b gives the signed prefix formula for every finite coprime all-odd set.",
+      "motivation": "Theorem 3.2 gives the common limit one half in the coprime case with an even move. The open exact-limit question in §4.1 asks how the even and odd starting pile sizes behave in the remaining all-odd three-move case.",
+      "statement": "What are the exact even and odd subsequence limits of the win probabilities for every three-element set $S$ of positive odd subtractions with $\\gcd S=1$? The Lean target asserts the following finite-prefix formula for both limits.\n\n$$\nL(S)=\\frac{\\displaystyle\\sum_{s\\in S}\\sum_{r=0}^{s-1}(-1)^r(1-2a_r^S)}{\\displaystyle\\sum_{s\\in S}s},\\qquad\n\\lim_{n\\to\\infty}a_{2n}^S=\\frac{1-L(S)}2,\\qquad\n\\lim_{n\\to\\infty}a_{2n+1}^S=\\frac{1+L(S)}2.\n$$",
+      "title": "Capitelli–Somma §4.1: Exact Parity Limits for All-Odd Three-Move Subtraction Games"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个由三个正奇数组成且最大公因数为 1 的减法集合断言两个实数极限。它以有限个初始胜率的加权和给出精确值，初始胜率依论文等概率选取合法步长的规则计算。",
+      "credit": "Nicolás Capitelli 和 Francisco Somma 在 2024 年 5 月 30 日公开的 arXiv:2405.19593v1 第 4.1 节第 9 页提出精确极限问题。两位作者的定理 3.2 解决了最大公因数为 1 且含偶步长的情形。TrureTuring 在固定提交 59b15e96458ae1447a920d26fff4f7e1a93dbf6b 的 parityLimits_and_rational_prefix 中给出了任意有限全奇且最大公因数为 1 的集合的有符号前缀公式。",
+      "motivation": "在最大公因数为 1 的情形下，定理 3.2 给出含偶步长时的共同极限二分之一。第 4.1 节提出求奇偶子序列的极限，其中待求的三步长情形是所有步长均为奇数。",
+      "statement": "对每个由三个正奇数组成且 $\\gcd S=1$ 的减法集合 $S$，胜率序列的偶数下标与奇数下标子序列各有何精确极限？Lean 目标断言两个极限均由以下有限前缀公式给出。\n\n$$\nL(S)=\\frac{\\displaystyle\\sum_{s\\in S}\\sum_{r=0}^{s-1}(-1)^r(1-2a_r^S)}{\\displaystyle\\sum_{s\\in S}s},\\qquad\n\\lim_{n\\to\\infty}a_{2n}^S=\\frac{1-L(S)}2,\\qquad\n\\lim_{n\\to\\infty}a_{2n+1}^S=\\frac{1+L(S)}2.\n$$",
+      "title": "Capitelli–Somma 第 4.1 节的全奇三元素减法游戏奇偶精确极限"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-074402-3C01-CapitelliSommaThreeMoveParityLimits",
+  "review_scope": {
+    "boundary_cases": "At n=0 and below the first legal move the probability is zero. A step enters the average exactly at n=s. At and beyond max S all moves are legal. Each prefix starts at 0 and ends at s−1, and the denominator is positive for every admissible S.",
+    "correspondence": {
+      "conclusion": "The even subsequence tends to (1−L(S))/2 and the odd subsequence tends to (1+L(S))/2. The finite prefix expression specifies both values for every admissible S.",
+      "correspondence": "Finset represents unordered distinct moves, Odd on naturals supplies their positivity, and Finset.gcd id is the gcd of the entire set. The filtered legal moves implement the game at each size. The range sum has exactly s summands for each step s. The pair of Tendsto conclusions uses the correct opposite signs, and 2n+1 enumerates the same odd sizes as the paper's 2n−1 starting at n=1.",
+      "definitions": "For one pile, A_n contains the positive members of S at most n. A player loses with no legal move, and otherwise wins with probability one minus the uniform average of successor win probabilities. L(S) averages (-1)^r(1−2a_r^S) over all pairs (s,r) with s in S and 0≤r<s.",
+      "hypotheses": "S is a set of exactly three distinct positive odd integers whose common gcd is one. The sequence runs over all nonnegative pile sizes and the two limits are taken along even and odd pile sizes.",
+      "reviewer": "site-review-UX974X9uePEq8JXzXt9jomb0WABJJf1HD1V0UBcl68M",
+      "scope": "The frozen statement covers the all-odd part of the coprime three-element question in §4.1. Within the coprime setting, combining it with Theorem 3.2 gives both limits for every three-element set. The general all-odd theorem also applies to any particular finite set satisfying oddness and gcd one. Conjecture 3.3 asks for simple roots and Question 3.4 asks for a nonzero alternating coefficient.",
+      "source_statement": "Capitelli and Somma, arXiv:2405.19593v1, §4.1 final sentence, p. 9. The coprime all-odd gap appears at the opening of §3, p. 7. Theorem 3.2 on p. 8 settles the coprime case with an even move."
+    },
+    "dependencies": "The frozen statement uses Mathlib finite-set and gcd operations plus real topology. The proof uses the fixed upstream legal-move recurrence, signed mean and parity theorem through a strong-induction bridge on pile size.",
+    "domains": "The subtraction set and the pile and prefix indices are natural. Win probabilities, signed prefixes, and both limit values are real. The denominator is the sum of the three moves cast to the reals.",
+    "nonvacuity": "S={3,5,7} has three positive odd moves and gcd one. The signed prefix sums of lengths 3, 5 and 7 are 1, 1 and 2, giving L=4/15 and limit values 11/30 and 19/30.",
+    "preparer": "site-publication-0c9a856ac4c21d6903171ab90ca3f384bb492f8c",
+    "reviewer": "site-review-UX974X9uePEq8JXzXt9jomb0WABJJf1HD1V0UBcl68M",
+    "source_sha256": "048e3c5e70c6f38a4d491e665c6d99114394a1f34f38bb2576f887daff1f6a2f",
+    "target_digest": "3c672668a977dca8039d2886b0c0e1c65a6d01a29f1934bb9c18a1d4dd171f6f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nicolás Capitelli",
+      "Francisco Somma"
+    ],
+    "locator": "arXiv:2405.19593v1, §4.1, final sentence, printed and PDF p. 9. §3, opening paragraph at p. 7 and Theorem 3.2 at p. 8. Game and recurrence in §1, pp. 1–2, equations (1)–(2).",
+    "path": "README.md",
+    "prior_credit": "Capitelli and Somma state the exact-limit gap for the all-odd setting in §3 and propose the particular-set and complete three-element cases in §4.1. Their Theorem 3.2 proves convergence to 1/2 when a gcd-one set contains an even move. TrureTuring’s parityLimits_and_rational_prefix at 59b15e96458ae1447a920d26fff4f7e1a93dbf6b supplies both exact limits and a rational computation of the common prefix mean for all finite all-odd sets of gcd one.",
+    "revision": "0c9a856ac4c21d6903171ab90ca3f384bb492f8c",
+    "sha256": "048e3c5e70c6f38a4d491e665c6d99114394a1f34f38bb2576f887daff1f6a2f"
+  },
+  "source_digest": "048e3c5e70c6f38a4d491e665c6d99114394a1f34f38bb2576f887daff1f6a2f",
+  "sources": {
+    "README.md": {
+      "sha256": "048e3c5e70c6f38a4d491e665c6d99114394a1f34f38bb2576f887daff1f6a2f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.GCDMonoid.Finset\nimport Mathlib.Topology.Instances.Real.Lemmas\n\nopen Filter Topology\n\n/-- The positive subtractions from `S` that are legal at pile size `n`. -/\ndef CapitelliSommaExactParity.legalMoves (S : Finset ℕ) (n : ℕ) : Finset ℕ :=\n  S.filter fun s => 0 < s ∧ s ≤ n\n\n/-- The next player's win probability under uniform choice of legal moves. -/\nnoncomputable def CapitelliSommaExactParity.winProb (S : Finset ℕ) (n : ℕ) : ℝ :=\n  if (CapitelliSommaExactParity.legalMoves S n).Nonempty then\n    1 - (∑ s ∈ (CapitelliSommaExactParity.legalMoves S n).attach, winProb S (n - s.1)) /\n      (CapitelliSommaExactParity.legalMoves S n).card\n  else 0\ntermination_by n\ndecreasing_by\n  have hs := (Finset.mem_filter.mp s.2).2\n  omega\n\n/-- The signed initial values summed over one prefix of length `s` for each move `s`. -/\nnoncomputable def CapitelliSommaExactParity.signedPrefixMean (S : Finset ℕ) : ℝ :=\n  (∑ s ∈ S, ∑ r ∈ Finset.range s, (-1 : ℝ) ^ r * (1 - 2 * CapitelliSommaExactParity.winProb S r)) /\n    (∑ s ∈ S, (s : ℝ))\n\n/-- Capitelli–Somma, §4.1, the exact limits for all-odd coprime three-move sets. -/\ndef wishpool_target_prop : Prop :=\n  ∀ S : Finset ℕ, S.card = 3 → (∀ s ∈ S, Odd s) → S.gcd id = 1 →\n    Tendsto (fun n : ℕ => CapitelliSommaExactParity.winProb S (2 * n)) atTop\n      (𝓝 ((1 - CapitelliSommaExactParity.signedPrefixMean S) / 2)) ∧\n    Tendsto (fun n : ℕ => CapitelliSommaExactParity.winProb S (2 * n + 1)) atTop\n      (𝓝 ((1 + CapitelliSommaExactParity.signedPrefixMean S) / 2))\n",
+    "state": "preparing",
+    "target_digest": "3c672668a977dca8039d2886b0c0e1c65a6d01a29f1934bb9c18a1d4dd171f6f"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The cardinality premise excludes empty sets and sets with fewer or more than three moves. The oddness premise excludes zero, and the gcd premise excludes a common divisor above one.",
+      "clause": "coprime-all-odd-three-move-domain",
+      "conclusion": "For every set in the selected domain, the proposition asserts both parity limits with values that may depend on the set.",
+      "definitions": "Finset counts distinct moves independently of their order. Its gcd under the identity is the greatest common divisor of all the step sizes.",
+      "dependencies": "Mathlib Finset.card, Odd and Finset.gcd supply the set structure, parity predicate and common divisor used by the quantifier.",
+      "hypotheses": "Cardinality three gives nonemptiness and Odd on natural numbers gives positivity. Gcd one concerns the entire set and allows moves that are not pairwise coprime.",
+      "nonvacuity": "The set {3,5,7} meets all premises. The set {3,9,25} also meets them despite the shared divisor of 3 and 9.",
+      "quantifiers": "The outer universal quantifier ranges over all finite sets of natural numbers. Its premises select every three-element all-odd set with gcd one.",
+      "scope_and_credit": "Capitelli and Somma introduce gcd one in §3, p. 7, and ask for the exact three-move parity limits in §4.1, p. 9. Their Theorem 3.2 covers the coprime case with an even move.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The legal set is empty below min S and at n=0. A step of size n is included and leaves an empty pile. At n≥max S, the filter equals S for positive moves.",
+      "clause": "legal-moves",
+      "conclusion": "The filter enumerates exactly the possible removals that receive equal probability when the next player can move.",
+      "definitions": "Membership in the filter means precisely s belongs to S and satisfies 0<s≤n. The finite set counts each allowed subtraction once.",
+      "dependencies": "Finset.filter and the natural-number order encode the source legality predicate. The upstream legalMoves uses the identical filter predicate.",
+      "hypotheses": "The source uses positive chip removals from a single pile. The upper bound on each removal ensures that the successor pile size is a nonnegative integer.",
+      "nonvacuity": "For S={3,5,7}, the legal set at n=2 is empty and the legal set at n=5 is {3,5}, including the possible move to zero.",
+      "quantifiers": "The filter applies for any finite subtraction set S and every natural pile size n. Each move is tested for membership in S and legality at n.",
+      "scope_and_credit": "Capitelli and Somma define legal subtraction and equiprobable choice in rules (3) and (4) of §1, p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A terminal position takes value zero through the empty branch. A sole legal move contributes its full successor probability as the divisor is one.",
+      "clause": "win-probability-recurrence",
+      "conclusion": "Above the largest move the recurrence is equation (1). Below it the largest move is absent from the same filter, yielding the smaller-game recursion (2).",
+      "definitions": "The attached finset indexes the successors by each legal move. Since players alternate, the current player's win probability is one minus the average of those successor win probabilities.",
+      "dependencies": "Natural subtraction and the legal-move bounds allow strong induction on n. The adapter proves equality between the local and upstream recursions on every n.",
+      "hypotheses": "In the averaging branch the legal set is nonempty, so its cardinality is positive. Each legal subtraction satisfies 0<s≤n, which gives n−s<n and justifies recursion.",
+      "nonvacuity": "For S={3,5,7}, n=3 gives 1−a_0=1 and n=6 gives 1−(a_3+a_1)/2=1/2, exercising both averaging cardinalities.",
+      "quantifiers": "The recurrence determines a win probability at every natural pile size for any fixed subtraction set, including the initial positions.",
+      "scope_and_credit": "The probability is that of the next player to move in the §1 game, pp. 1–2, with equations (1) and (2) defining the recurrence and its initial values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A move of size one contributes just the r=0 term, and r=s is excluded from the prefix of length s. Terminal probabilities contribute the sign (-1)^r.",
+      "clause": "signed-prefix-mean",
+      "conclusion": "The nested sums and the quotient give the displayed L(S). An index r contributes once for each move s with r<s, as required by the formula.",
+      "definitions": "The term at index r is exactly (-1)^r(1−2a_r^S). The real denominator sums the move sizes and hence counts the pairs (s,r) in the numerator.",
+      "dependencies": "Finset.range s supplies the exact prefix indices. Unfolding the upstream b and signedPrefixMean and rewriting by pointwise equality of win probabilities identifies the same real quotient.",
+      "hypotheses": "The odd moves are positive and the set has three members. The resulting denominator is strictly positive and each prefix contains its r=0 term.",
+      "nonvacuity": "For S={3,5,7}, the signed values through index six are 1, −1, 1, 1, −1, 1, 0. The three prefix sums add to 4, with denominator 15.",
+      "quantifiers": "For each admissible S, the numerator sums one prefix for every s in S and uses all natural indices r from zero through s−1.",
+      "scope_and_credit": "The signed prefix formula comes from TrureTuring's signedPrefixMean at the fixed commit, lines 287–288, with the rational evaluation justified at lines 341–366.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The odd index 2n+1 for n≥0 lists 1,3,5 and so on, which is also the sequence of indices 2n−1 for n≥1. This reindexing preserves the limit.",
+      "clause": "even-and-odd-exact-limits",
+      "conclusion": "Inverting b gives a at even indices as (1−b)/2 and at odd indices as (1+b)/2. Applying this to the signed limit gives the two asserted limits with the displayed signs.",
+      "definitions": "The even and odd terms are winProb S (2*n) and winProb S (2*n+1). Their limits are real and use the same L(S).",
+      "dependencies": "The first component of parityLimits_and_rational_prefix gives both limits as a conjunction. The solution specializes that theorem and rewrites the recurrence and signed mean by the two bridge equalities.",
+      "hypotheses": "The fixed upstream parity theorem uses just oddness of every move and common gcd one. The frozen target already supplies both conditions within its three-element domain.",
+      "nonvacuity": "The admissible example S={3,5,7} gives (1−4/15)/2=11/30 on even piles and (1+4/15)/2=19/30 on odd piles, checking both signs.",
+      "quantifiers": "For each S satisfying the outer premises, both Tendsto statements hold as n tends to infinity over the natural numbers.",
+      "scope_and_credit": "The original exact-limit question is the final sentence of §4.1, p. 9. The answer is the first component of the fixed TrureTuring theorem at lines 350–366.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8a02d3611121cefbc56e09166607114471cf4c3db16a4d21e3c98716f41d77bc",
+  "repository": "lean4human/L4H-20261209-074402-3C01-CapitelliSommaThreeMoveParityLimits",
+  "reviewer_operation": "site-review-UX974X9uePEq8JXzXt9jomb0WABJJf1HD1V0UBcl68M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed arXiv v1 paper defines the uniform terminal-loss game in §1, pp. 1–2, with the full-move and startup recurrences in (1) and (2). Section 3 begins with gcd one and identifies the all-odd exact-limit gap. Theorem 3.2 settles each coprime set with an even move by full-sequence convergence to one half. The final sentence of §4.1, p. 9, asks for both parity limits for particular sets and the complete three-element case. The frozen English and Chinese statements specify the outstanding all-odd coprime three-element scope explicitly, preserve every condition and give a finite formula for both values. The fixed upstream theorem supplies both limits throughout that scope and attributes their signed prefix formula separately from the original question. The root-simplicity conjecture, the question whether the alternating coefficient is nonzero, and the dynamic and multi-pile directions each pose different tasks.",
+  "source_digest": "048e3c5e70c6f38a4d491e665c6d99114394a1f34f38bb2576f887daff1f6a2f",
+  "target_id": "proposition"
+}

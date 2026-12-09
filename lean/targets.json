@@ -24,6 +24,30 @@
           "value": "这个公式用有限个初始局面的胜率确定两个极限，并量化起始筹码数为偶数或奇数时的胜率差异。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=0 and below the first legal move the probability is zero. A step enters the average exactly at n=s. At and beyond max S all moves are legal. Each prefix starts at 0 and ends at s−1, and the denominator is positive for every admissible S.",
+        "correspondence": {
+          "conclusion": "The even subsequence tends to (1−L(S))/2 and the odd subsequence tends to (1+L(S))/2. The finite prefix expression specifies both values for every admissible S.",
+          "correspondence": "Finset represents unordered distinct moves, Odd on naturals supplies their positivity, and Finset.gcd id is the gcd of the entire set. The filtered legal moves implement the game at each size. The range sum has exactly s summands for each step s. The pair of Tendsto conclusions uses the correct opposite signs, and 2n+1 enumerates the same odd sizes as the paper's 2n−1 starting at n=1.",
+          "definitions": "For one pile, A_n contains the positive members of S at most n. A player loses with no legal move, and otherwise wins with probability one minus the uniform average of successor win probabilities. L(S) averages (-1)^r(1−2a_r^S) over all pairs (s,r) with s in S and 0≤r<s.",
+          "hypotheses": "S is a set of exactly three distinct positive odd integers whose common gcd is one. The sequence runs over all nonnegative pile sizes and the two limits are taken along even and odd pile sizes.",
+          "reviewer": "site-review-UX974X9uePEq8JXzXt9jomb0WABJJf1HD1V0UBcl68M",
+          "scope": "The frozen statement covers the all-odd part of the coprime three-element question in §4.1. Within the coprime setting, combining it with Theorem 3.2 gives both limits for every three-element set. The general all-odd theorem also applies to any particular finite set satisfying oddness and gcd one. Conjecture 3.3 asks for simple roots and Question 3.4 asks for a nonzero alternating coefficient.",
+          "source_statement": "Capitelli and Somma, arXiv:2405.19593v1, §4.1 final sentence, p. 9. The coprime all-odd gap appears at the opening of §3, p. 7. Theorem 3.2 on p. 8 settles the coprime case with an even move."
+        },
+        "dependencies": "The frozen statement uses Mathlib finite-set and gcd operations plus real topology. The proof uses the fixed upstream legal-move recurrence, signed mean and parity theorem through a strong-induction bridge on pile size.",
+        "domains": "The subtraction set and the pile and prefix indices are natural. Win probabilities, signed prefixes, and both limit values are real. The denominator is the sum of the three moves cast to the reals.",
+        "evidence": {
+          "audit_sha256": "7941c6328b6bdbc0d288b2dc7a2b9831db69578231c9501d942f65367544fe61",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8a02d3611121cefbc56e09166607114471cf4c3db16a4d21e3c98716f41d77bc"
+        },
+        "nonvacuity": "S={3,5,7} has three positive odd moves and gcd one. The signed prefix sums of lengths 3, 5 and 7 are 1, 1 and 2, giving L=4/15 and limit values 11/30 and 19/30.",
+        "preparer": "site-publication-0c9a856ac4c21d6903171ab90ca3f384bb492f8c",
+        "reviewer": "site-review-UX974X9uePEq8JXzXt9jomb0WABJJf1HD1V0UBcl68M",
+        "source_sha256": "048e3c5e70c6f38a4d491e665c6d99114394a1f34f38bb2576f887daff1f6a2f",
+        "target_digest": "3c672668a977dca8039d2886b0c0e1c65a6d01a29f1934bb9c18a1d4dd171f6f"
+      },
       "source": {
         "authors": [
           "Nicolás Capitelli",
@@ -35,7 +59,7 @@
         "revision": "0c9a856ac4c21d6903171ab90ca3f384bb492f8c",
         "sha256": "048e3c5e70c6f38a4d491e665c6d99114394a1f34f38bb2576f887daff1f6a2f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3c672668a977dca8039d2886b0c0e1c65a6d01a29f1934bb9c18a1d4dd171f6f"
     }
   }
