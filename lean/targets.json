@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-074402-3C01-CapitelliSommaThreeMoveParityLimits",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "What are the exact even and odd subsequence limits of the win probabilities for every three-element set $S$ of positive odd subtractions with $\\gcd S=1$? The Lean target asserts the following finite-prefix formula for both limits.\n\n$$\nL(S)=\\frac{\\displaystyle\\sum_{s\\in S}\\sum_{r=0}^{s-1}(-1)^r(1-2a_r^S)}{\\displaystyle\\sum_{s\\in S}s},\\qquad\n\\lim_{n\\to\\infty}a_{2n}^S=\\frac{1-L(S)}2,\\qquad\n\\lim_{n\\to\\infty}a_{2n+1}^S=\\frac{1+L(S)}2.\n$$",
+          "title": "Capitelli–Somma §4.1: Exact Parity Limits for All-Odd Three-Move Subtraction Games",
+          "value": "The formula determines both limiting win probabilities from finitely many initial positions and quantifies the difference between even and odd starting pile sizes."
+        },
+        "zh": {
+          "statement": "对每个由三个正奇数组成且 $\\gcd S=1$ 的减法集合 $S$，胜率序列的偶数下标与奇数下标子序列各有何精确极限？Lean 目标断言两个极限均由以下有限前缀公式给出。\n\n$$\nL(S)=\\frac{\\displaystyle\\sum_{s\\in S}\\sum_{r=0}^{s-1}(-1)^r(1-2a_r^S)}{\\displaystyle\\sum_{s\\in S}s},\\qquad\n\\lim_{n\\to\\infty}a_{2n}^S=\\frac{1-L(S)}2,\\qquad\n\\lim_{n\\to\\infty}a_{2n+1}^S=\\frac{1+L(S)}2.\n$$",
+          "title": "Capitelli–Somma 第 4.1 节的全奇三元素减法游戏奇偶精确极限",
+          "value": "这个公式用有限个初始局面的胜率确定两个极限，并量化起始筹码数为偶数或奇数时的胜率差异。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nicolás Capitelli",
+          "Francisco Somma"
+        ],
+        "locator": "arXiv:2405.19593v1, §4.1, final sentence, printed and PDF p. 9. §3, opening paragraph at p. 7 and Theorem 3.2 at p. 8. Game and recurrence in §1, pp. 1–2, equations (1)–(2).",
+        "path": "README.md",
+        "prior_credit": "Capitelli and Somma state the exact-limit gap for the all-odd setting in §3 and propose the particular-set and complete three-element cases in §4.1. Their Theorem 3.2 proves convergence to 1/2 when a gcd-one set contains an even move. TrureTuring’s parityLimits_and_rational_prefix at 59b15e96458ae1447a920d26fff4f7e1a93dbf6b supplies both exact limits and a rational computation of the common prefix mean for all finite all-odd sets of gcd one.",
+        "revision": "0c9a856ac4c21d6903171ab90ca3f384bb492f8c",
+        "sha256": "048e3c5e70c6f38a4d491e665c6d99114394a1f34f38bb2576f887daff1f6a2f"
+      },
+      "state": "preparing",
+      "target_digest": "3c672668a977dca8039d2886b0c0e1c65a6d01a29f1934bb9c18a1d4dd171f6f"
+    }
+  }
 }
